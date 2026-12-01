@@ -99,12 +99,67 @@ function showSuccess(element) {
   const clear = document.getElementById('kb-clear-search');
   if (clear) clear.addEventListener('click', () => { input.value = ''; runSearch(); input.focus(); });
 
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.dataset.target === en.target.id));
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    panels.forEach((p) => obs.observe(p));
+  /* Active sidebar link: follows clicks (cards, sidebar, breadcrumbs) and scroll position */
+  const sidenav = document.querySelector('.kb-sidenav');
+  let lockedId = null;
+  let unlockTimer;
+
+  function setActive(id) {
+    let activeLink = null;
+    links.forEach((l) => {
+      const on = l.dataset.target === id;
+      l.classList.toggle('is-active', on);
+      if (on) { l.setAttribute('aria-current', 'true'); activeLink = l; } else l.removeAttribute('aria-current');
+    });
+    // Keep the active chip visible in the horizontal mobile sidebar
+    if (activeLink && sidenav && sidenav.scrollWidth > sidenav.clientWidth) {
+      const nav = sidenav.getBoundingClientRect();
+      const a = activeLink.getBoundingClientRect();
+      sidenav.scrollLeft += (a.left - nav.left) - (nav.width - a.width) / 2;
+    }
   }
+
+  function panelAtScroll() {
+    const offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 40;
+    let current = null;
+    for (const p of panels) {
+      if (p.classList.contains('is-hidden')) continue;
+      if (p.getBoundingClientRect().top <= offset) current = p; else break;
+    }
+    return current;
+  }
+
+  function updateFromScroll() {
+    if (lockedId) return;
+    const p = panelAtScroll();
+    setActive(p ? p.id : null);
+  }
+
+  function lockTo(id, delay) {
+    lockedId = id;
+    setActive(id);
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(() => { lockedId = null; }, delay);
+  }
+
+  // Clicking any link to a category highlights that category right away and holds it while the page scrolls
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const panel = panels.find((p) => p.id === id);
+    if (!panel) return;
+    if (panel.classList.contains('is-hidden')) { input.value = ''; runSearch(); }
+    lockTo(id, 250);
+  });
+
+  window.addEventListener('scroll', () => {
+    if (lockedId) { lockTo(lockedId, 150); return; }
+    updateFromScroll();
+  }, { passive: true });
+
+  input.addEventListener('input', updateFromScroll);
+
+  const initial = panels.find((p) => '#' + p.id === location.hash);
+  if (initial) lockTo(initial.id, 400); else updateFromScroll();
 })();
