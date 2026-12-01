@@ -163,3 +163,40 @@ function showSuccess(element) {
   const initial = panels.find((p) => '#' + p.id === location.hash);
   if (initial) lockTo(initial.id, 400); else updateFromScroll();
 })();
+
+/* Night / light theme toggle */
+(function () {
+  const root = document.documentElement;
+  const btn = document.getElementById('kb-theme-toggle');
+  if (!btn) return;
+  const label = btn.querySelector('.kb-theme-label');
+  const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function stored() {
+    try { return localStorage.getItem('kb-theme'); } catch (e) { return null; }
+  }
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    const next = theme === 'dark' ? 'light' : 'night';
+    const text = 'Switch to ' + next + ' mode';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
+    if (label) label.textContent = theme === 'dark' ? 'Light' : 'Night';
+  }
+
+  apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  btn.addEventListener('click', () => {
+    const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    apply(theme);
+    try { localStorage.setItem('kb-theme', theme); } catch (e) {}
+  });
+
+  // Follow the system setting until the user picks a theme themselves
+  if (media) {
+    const onChange = (e) => { if (!stored()) apply(e.matches ? 'dark' : 'light'); };
+    if (media.addEventListener) media.addEventListener('change', onChange);
+    else if (media.addListener) media.addListener(onChange);
+  }
+})();

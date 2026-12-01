@@ -31,6 +31,15 @@
   --success-bg: #dcfce7;
   --mark: #fff1b8;
 
+  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --sidebar-bg-mobile: rgba(246, 248, 251, 0.95);
+  --input-bg: #fff;
+  --row-hover: #fafcff;
+  --tag-bg: #fff4cc;
+  --tag-line: #ffe28a;
+  --tag-ink: var(--navy);
+  --fab-bg: var(--navy);
+
   --radius: 12px;
   --radius-sm: 8px;
   --shadow-sm: 0 1px 2px rgba(17, 28, 46, 0.06);
@@ -38,6 +47,62 @@
   --shadow-lg: 0 4px 10px rgba(17, 28, 46, 0.06), 0 18px 40px rgba(0, 30, 96, 0.12);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --topbar-h: 64px;
+}
+
+/* ---------- Night theme ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --blue: #6ea8ff;
+  --blue-600: #8dbbff;
+  --blue-50: rgba(110, 168, 255, 0.12);
+  --blue-100: rgba(110, 168, 255, 0.28);
+
+  --bg: #0b1220;
+  --surface: #121b2d;
+  --ink: #e6ecf5;
+  --ink-2: #a9b6cb;
+  --ink-3: #7d8ba3;
+  --line: #233049;
+  --line-2: #1b263b;
+
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.14);
+  --mark: rgba(255, 194, 32, 0.35);
+
+  --topbar-bg: rgba(14, 22, 38, 0.88);
+  --sidebar-bg-mobile: rgba(11, 18, 32, 0.94);
+  --input-bg: #121b2d;
+  --row-hover: #16213a;
+  --tag-bg: rgba(255, 194, 32, 0.14);
+  --tag-line: rgba(255, 194, 32, 0.35);
+  --tag-ink: #ffd666;
+  --fab-bg: #1d4ed8;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .kb-hero {
+  background:
+    radial-gradient(800px 320px at 85% -40%, rgba(255, 194, 32, 0.12), transparent 70%),
+    radial-gradient(700px 400px at 0% 120%, rgba(77, 189, 245, 0.16), transparent 70%),
+    linear-gradient(135deg, #0a2a73 0%, #050d24 100%);
+}
+
+[data-theme="dark"] .btn:hover {
+  color: #0b1220;
+}
+
+body,
+.kb-topbar,
+.kb-categories,
+.card,
+.dashboard-panel,
+.site-footer,
+.kb-help {
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 html {
@@ -93,7 +158,7 @@ code {
   top: 0;
   z-index: 50;
   height: var(--topbar-h);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--topbar-bg);
   backdrop-filter: saturate(180%) blur(10px);
   -webkit-backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--line);
@@ -131,6 +196,46 @@ height: 38px;
 .kb-brand-text {
   display: flex;
   flex-direction: column;
+}
+
+/* Night / light toggle */
+.kb-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  height: 38px;
+  padding: 0 14px 0 12px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.kb-theme-toggle:hover {
+  color: var(--blue);
+  border-color: var(--blue-100);
+  background: var(--blue-50);
+}
+
+.kb-theme-toggle .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.kb-theme-sun,
+[data-theme="dark"] .kb-theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .kb-theme-sun {
+  display: block;
+  color: var(--gold);
 }
 
 .kb-brand-sub {
@@ -227,7 +332,7 @@ font-weight: bold;
   font: inherit;
   font-size: 1.02rem;
   color: var(--ink);
-  background: #fff;
+  background: var(--input-bg);
   box-shadow: 0 10px 30px rgba(0, 15, 50, 0.3);
 }
 
@@ -398,9 +503,9 @@ font-weight: bold;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--navy);
-  background: #fff4cc;
-  border: 1px solid #ffe28a;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-line);
   vertical-align: middle;
 }
 
@@ -628,7 +733,7 @@ font-weight: bold;
 }
 
 .dashboard-panel tbody tr:hover {
-  background: #fafcff;
+  background: var(--row-hover);
 }
 
 .dashboard-panel td {
@@ -798,7 +903,7 @@ font-weight: bold;
   z-index: 60;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--navy);
+  background: var(--fab-bg);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -853,7 +958,7 @@ font-weight: bold;
     overflow: visible;
     margin: 0 -24px;
     padding: 10px 24px;
-    background: rgba(246, 248, 251, 0.95);
+    background: var(--sidebar-bg-mobile);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
@@ -900,6 +1005,16 @@ font-weight: bold;
 
   .kb-brand-sub {
     display: none;
+  }
+
+  .kb-theme-label {
+    display: none;
+  }
+
+  .kb-theme-toggle {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
   }
 
   .kb-hero-inner {
