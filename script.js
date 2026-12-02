@@ -200,3 +200,207 @@ function showSuccess(element) {
     else if (media.addListener) media.addListener(onChange);
   }
 })();
+
+/* Custom categories: browser-local storage only; no database or remote writes. */
+(function () {
+  const storageKey = 'fm185140-custom-categories-v1';
+  const section = document.querySelector('.kb-categories');
+  const grid = section && section.querySelector('.grid');
+  const sidenav = document.querySelector('.kb-sidenav');
+  const content = document.querySelector('.kb-content');
+  if (!section || !grid || !sidenav || !content) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .category-admin { margin: 0 0 18px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--bg); }
+    .category-admin summary { color: var(--blue); font-weight: 700; cursor: pointer; }
+    .category-admin p { margin: 8px 0; color: var(--ink-2); font-size: .88rem; }
+    .category-admin form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .category-admin label { display: grid; gap: 4px; color: var(--ink-2); font-size: .85rem; font-weight: 600; }
+    .category-admin input, .category-admin textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--surface); font: inherit; }
+    .category-admin textarea, .category-admin .wide { grid-column: 1 / -1; }
+    .category-admin textarea { min-height: 100px; resize: vertical; }
+    .category-admin button { justify-self: start; padding: 8px 14px; border: 0; border-radius: 7px; color: #fff; background: var(--blue); font: inherit; font-weight: 700; cursor: pointer; }
+    @media (max-width: 600px) { .category-admin form { grid-template-columns: 1fr; } .category-admin textarea, .category-admin .wide { grid-column: auto; } }
+  `;
+  document.head.appendChild(style);
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === '1') {
+    const admin = document.createElement('details');
+    admin.className = 'category-admin';
+    admin.innerHTML = '<summary>Creator tools — add a category</summary><p>Changes are saved only in this browser. They do not update the public site or other visitors. Do not enter a password or other secret here.</p>' +
+      '<form><label>Category name<input name="name" required maxlength="60"></label>' +
+      '<label>Category code<input name="code" required maxlength="20" pattern="[A-Za-z0-9_-]+" title="Use letters, numbers, hyphens, or underscores"></label>' +
+      '<label class="wide">Description<input name="description" maxlength="180"></label>' +
+      '<label class="wide">Templates (one per line)<textarea name="templates" required maxlength="12000" placeholder="Enter one template per line"></textarea></label>' +
+      '<button type="submit">Add category</button></form>';
+    section.insertBefore(admin, grid);
+    admin.querySelector('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const entries = form.elements.templates.value.split('\n').map((line) => line.trim()).filter(Boolean);
+      const category = {
+        name: form.elements.name.value.trim(),
+        code: form.elements.code.value.trim().toUpperCase(),
+        description: form.elements.description.value.trim(),
+        templates: entries
+      };
+      if (!category.name || !category.code || entries.length === 0) return;
+      let saved = readSaved();
+      const id = slug(category.code + '-' + category.name);
+      if (document.getElementById(id) || saved.some((item) => item.id === id)) {
+        window.alert('A category with this code/name already exists.');
+        return;
+      }
+      category.id = id;
+      saved.push(category);
+      if (!writeSaved(saved)) {
+        window.alert('Could not save this category. Check that browser storage is enabled and has space.');
+        return;
+      }
+      renderCategory(category);
+      updateCounts();
+      form.reset();
+      admin.open = false;
+    });
+  }
+
+  function readSaved() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      return Array.isArray(data) ? data.filter((item) => item && typeof item.name === 'string' && typeof item.code === 'string' && Array.isArray(item.templates)) : [];
+    } catch (error) { return []; }
+  }
+
+  function writeSaved(data) {
+    try { localStorage.setItem(storageKey, JSON.stringify(data)); return true; }
+    catch (error) { return false; }
+  }
+
+  function slug(value) {
+    return value.toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'custom-category';
+  }
+
+  function make(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function renderCategory(category) {
+    if (!category.id || document.getElementById(category.id)) return;
+    const card = make('a', 'card');
+    card.href = '#' + category.id;
+    const icon = make('span', 'card-icon', '＋');
+    icon.setAttribute('aria-hidden', 'true');
+    const body = make('div', 'card-body');
+    body.append(make('div', 'card-title', category.name));
+    body.append(make('p', 'card-desc', category.description || 'Additional templates.'));
+    const tags = make('div', 'card-tags');
+    tags.append(make('span', 'tag', category.code));
+    tags.append(make('span', 'card-count', category.templates.length + (category.templates.length === 1 ? ' log' : ' logs')));
+    body.append(tags);
+    card.append(icon, body);
+    grid.append(card);
+
+    const item = make('li');
+    const navLink = make('a');
+    navLink.href = '#' + category.id;
+    navLink.dataset.target = category.id;
+    navLink.append(make('span', '', category.name), make('span', 'kb-sidenav-count', String(category.templates.length)));
+    item.append(navLink);
+    sidenav.append(item);
+
+    const article = make('article', 'dashboard-panel');
+    article.id = category.id;
+    const header = make('header', 'kb-article-head');
+    const breadcrumb = make('nav', 'kb-breadcrumb');
+    breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+    const home = make('a', '', 'Knowledge Base');
+    home.href = '#categories';
+    breadcrumb.append(home, make('span', '', '/'), make('span', '', category.name));
+    const titleWrap = make('div', 'kb-article-title');
+    const titleIcon = make('span', 'card-icon', '＋');
+    titleIcon.setAttribute('aria-hidden', 'true');
+    const titleBody = make('div');
+    const title = make('h2', '', category.name);
+    title.append(make('span', 'tag', category.code));
+    titleBody.append(title, make('p', 'kb-article-desc', category.description || 'Additional templates.'));
+    titleWrap.append(titleIcon, titleBody);
+    const meta = make('p', 'kb-article-meta');
+    meta.append(make('span', 'kb-article-count', category.templates.length + (category.templates.length === 1 ? ' template' : ' templates')));
+    header.append(breadcrumb, titleWrap, meta);
+    const table = make('table');
+    const thead = make('thead');
+    const headRow = make('tr');
+    headRow.append(make('th', '', category.name), make('th'));
+    thead.append(headRow);
+    const tbody = make('tbody');
+    category.templates.forEach((template) => {
+      const row = make('tr');
+      const textCell = make('td');
+      textCell.append(make('p', 'log-text', template));
+      const actions = make('td', 'action-cell');
+      actions.append(make('span', 'status-msg', 'Copied!'));
+      const copyButton = make('button', 'btn', 'Copy');
+      copyButton.type = 'button';
+      copyButton.addEventListener('click', () => copyLog(copyButton));
+      actions.append(copyButton);
+      row.append(textCell, actions);
+      tbody.append(row);
+    });
+    table.append(thead, tbody);
+    article.append(header, table);
+    content.append(article);
+  }
+
+  function updateCounts() {
+    const categoryCount = grid.querySelectorAll('.card').length;
+    const templateCount = document.querySelectorAll('.dashboard-panel tbody tr').length;
+    const summary = section.querySelector('.kb-section-head p');
+    if (summary) summary.textContent = categoryCount + ' categories · ' + templateCount + ' log templates';
+    document.querySelectorAll('.dashboard-panel').forEach((panel) => {
+      const count = panel.querySelector('.kb-article-count');
+      if (count) {
+        const number = panel.querySelectorAll('tbody tr').length;
+        count.textContent = number + (number === 1 ? ' template' : ' templates');
+      }
+      const link = sidenav.querySelector('a[data-target="' + panel.id + '"]');
+      if (link) {
+        const navCount = link.querySelector('.kb-sidenav-count');
+        if (navCount) navCount.textContent = String(panel.querySelectorAll('tbody tr').length);
+      }
+      const panelCard = grid.querySelector('a[href="#' + panel.id + '"]');
+      if (panelCard) {
+        const cardCount = panelCard.querySelector('.card-count');
+        if (cardCount) {
+          const number = panel.querySelectorAll('tbody tr').length;
+          cardCount.textContent = number + (number === 1 ? ' log' : ' logs');
+        }
+      }
+    });
+  }
+
+  readSaved().forEach(renderCategory);
+  updateCounts();
+
+  // The original search handlers capture the initial HTML panels; extend search to locally added panels.
+  const search = document.getElementById('kb-search-input');
+  if (search) search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    const customPanels = readSaved().map((category) => document.getElementById(category.id)).filter(Boolean);
+    customPanels.forEach((panel) => {
+      let visible = 0;
+      panel.querySelectorAll('tbody tr').forEach((row) => {
+        const match = !query || row.textContent.toLowerCase().includes(query) || panel.querySelector('.kb-article-head').textContent.toLowerCase().includes(query);
+        row.classList.toggle('is-hidden', !match);
+        if (match) visible++;
+      });
+      panel.classList.toggle('is-hidden', visible === 0);
+      const link = sidenav.querySelector('a[data-target="' + panel.id + '"]');
+      if (link) link.parentElement.classList.toggle('is-empty', visible === 0);
+    });
+  });
+})();
