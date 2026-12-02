@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Heatmap — Incident Logs</title>
+  <link rel="icon" type="image/png" href="./img/blu.png">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('kb-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="top-anchor"></div>
+
+  <header class="kb-topbar">
+    <div class="kb-topbar-inner">
+      <a href="index.html" class="kb-brand">
+        <span class="kb-brand-mark" aria-hidden="true">
+          <img src="./img/logo2.png" alt="Walmart Logo" class="kb-logo">
+        </span>
+      </a>
+
+      <a href="index.html" class="kb-navlink" title="Back to incident logs">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+        <span class="kb-navlink-label">Incident Logs</span>
+      </a>
+
+      <button type="button" class="kb-theme-toggle" id="kb-theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+        <svg class="icon kb-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon kb-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <span class="kb-theme-label">Night</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="kb-hero kb-hero--compact">
+    <div class="kb-hero-inner">
+      <p class="kb-eyebrow">Knowledgebase L1</p>
+      <h1 class="rg-hero-title">Register Heatmap</h1>
+      <h4 class="kb-hero-lead">Which department every register number belongs to, for Walmart and Sam's Club stores.</h4>
+    </div>
+  </section>
+
+  <main class="hub">
+    <section class="rg-panel" aria-labelledby="rg-title">
+      <header class="rg-head">
+        <h2 id="rg-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          Register Heatmap
+        </h2>
+
+        <div class="rg-tabs" role="tablist" aria-label="Store type">
+          <button type="button" role="tab" class="rg-tab" id="rg-tab-walmart" data-store="walmart" aria-controls="rg-body" aria-selected="true">Walmart</button>
+          <button type="button" role="tab" class="rg-tab" id="rg-tab-sams" data-store="sams" aria-controls="rg-body" aria-selected="false">Sam's Club</button>
+        </div>
+      </header>
+
+      <div class="rg-toolbar">
+        <div class="rg-lookup">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="rg-lookup-input" inputmode="numeric" maxlength="3" placeholder="Find register #" autocomplete="off" aria-label="Find a register number">
+        </div>
+        <p class="rg-lookup-result" id="rg-lookup-result" aria-live="polite"></p>
+      </div>
+
+      <div class="rg-legend" id="rg-legend" aria-label="Legend"></div>
+
+      <div id="rg-body" class="rg-body" role="tabpanel"></div>
+
+      <p class="rg-foot">Dashed tiles are not confirmed yet (TBC) or vary by store. Tap a legend item to highlight that department.</p>
+    </section>
+  </main>
+
+  <a href="#top-anchor" id="btnScrollTop" class="back-to-top-fixed" title="Scroll to Top">Top ▲</a>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2026 Incident Logs. Developed with purpose by fm185140@ncr.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="registers.js"></script>
+</body>
+</html>
