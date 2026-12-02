@@ -191,7 +191,7 @@ code {
 .kb-logo {
     width: clamp(200px, 50vw, 204px);
     height: auto;
-    padding-top: 15px;
+    padding-top: 10px;
 }
 
 .kb-brand-text {
