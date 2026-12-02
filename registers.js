@@ -39,7 +39,7 @@
       name: 'Walmart',
       groups: [
         { code: 'FE',   regs: range(1, 30) },
-        { code: 'RX',   regs: range(40, 42) },
+        { code: 'RX',   regs: [...range(40, 42), ...range(79, 82)] },
         { code: 'RAP',  regs: [52, 53, 55] },
         { code: 'COS',  regs: [58] },
         { code: 'JWL',  regs: [59] },
@@ -47,14 +47,12 @@
         { code: 'EL',   regs: [67, 68, 70] },
         { code: 'GDC',  regs: range(71, 75) },
         { code: 'SG',   regs: range(77, 78) },
-        { code: 'RX',   regs: range(79, 82) },
         { code: 'LIQ',  regs: range(83, 86).map((n) => ({ n, tbc: true })), note: 'TBC' },
         { code: 'FUEL', regs: range(88, 89).map((n) => ({ n, tbc: true })), note: 'TBC' },
         { code: 'TLE',  regs: [90, 95] },
         { code: 'SD',   regs: [{ n: 91, tbc: true }, ...range(92, 94)], note: '91 could be TBC' },
         { code: 'SD',   label: 'Service Desk (Layaway)', regs: range(96, 97) },
-        { code: 'VC',   regs: [98] },
-        { code: 'LAY',  regs: [99] }
+        { code: 'VC',   regs: [98] }
       ]
     },
     sams: {
@@ -67,7 +65,7 @@
         { code: 'VC',   regs: [77] },
         { code: 'RX',   regs: range(78, 82) },
         { code: 'CAFE', regs: range(84, 85) },
-        { code: 'SCO',  regs: range(90, 96) }
+        { code: 'SCO',  regs: [...range(90, 96), ...range(97, 99).map((n) => ({ n, tbc: true }))], note: '97–99 TBC' }
       ]
     }
   };
