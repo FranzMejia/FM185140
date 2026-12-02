@@ -48,7 +48,7 @@
         { code: 'GDC',  regs: range(71, 75) },
         { code: 'SG',   regs: range(77, 78) },
         { code: 'LIQ',  regs: range(83, 86).map((n) => ({ n, tbc: true })), note: 'TBC' },
-        { code: 'FUEL', regs: range(88, 89).map((n) => ({ n, tbc: true })), note: 'TBC' },
+        { code: 'FUEL', regs: range(88, 89)},
         { code: 'TLE',  regs: [90, 95] },
         { code: 'SD',   regs: [91, ...range(92, 94), { n: 96, tbc: true }, { n: 97, tbc: true }] },
         { code: 'VC',   regs: [98] }
