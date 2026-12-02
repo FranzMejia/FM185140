@@ -40,7 +40,7 @@
       groups: [
         { code: 'FE',   regs: range(1, 30) },
         { code: 'RX',   regs: [...range(40, 42), { n: 69, tbc: true }, ...range(79, 82)] },
-        { code: 'RAP',  regs: [52, 53, 55] },
+        { code: 'RAP',  regs: [{n:52,tbc:true}, {n:53,tbc:true}, {n:55,tbc:true}] },
         { code: 'COS',  regs: [58] },
         { code: 'JWL',  regs: [59] },
         { code: 'MC',   regs: [...range(60, 64), { n: 65, tbc: true }], note: '65 on some stores' },
