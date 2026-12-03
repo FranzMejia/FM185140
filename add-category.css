@@ -1,0 +1,56 @@
+/* Styles for the browser-local add-category form */
+.kb-add-category-wrap { position: relative; }
+.kb-add-category-trigger,
+.kb-add-category-save {
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  color: #fff;
+  background: var(--blue);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.kb-add-category-trigger:hover,
+.kb-add-category-save:hover { background: var(--blue-600); }
+.kb-add-category-form {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(390px, calc(100vw - 48px));
+  padding: 20px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.kb-add-category-form[hidden] { display: none; }
+.kb-add-category-form h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.kb-add-category-note { margin: 0 0 14px; color: var(--ink-2); font-size: .83rem; }
+.kb-add-category-form label { display: block; margin-top: 10px; font-size: .85rem; font-weight: 650; }
+.kb-add-category-form input,
+.kb-add-category-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 10px;
+  color: var(--ink);
+  background: var(--input-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .9rem;
+}
+.kb-add-category-form textarea { resize: vertical; }
+.kb-add-category-error { margin: 10px 0 0; color: #b42318; font-size: .85rem; }
+.kb-add-category-error[hidden] { display: none; }
+.kb-add-category-actions { display: flex; gap: 8px; margin-top: 16px; }
+.kb-add-category-cancel { padding: 8px 12px; color: var(--ink-2); background: transparent; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; cursor: pointer; }
+.kb-custom-category .card-icon { font-size: 1.5rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .kb-section-head { align-items: flex-start; }
+  .kb-add-category-form { position: fixed; top: 78px; right: 16px; max-height: calc(100vh - 96px); overflow: auto; }
+}
