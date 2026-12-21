@@ -9,6 +9,7 @@
 }
 
 :root {
+  color-scheme: light;
   --font: EverydaySans, "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
