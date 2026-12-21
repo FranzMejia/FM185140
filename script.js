@@ -1,3 +1,42 @@
+/* Light / night mode */
+(function setupThemeToggle() {
+  const toggle = document.getElementById('kb-theme-toggle');
+  if (!toggle) return;
+
+  const root = document.documentElement;
+  const label = toggle.querySelector('.kb-theme-label');
+
+  function applyTheme(theme) {
+    const activeTheme = theme === 'dark' ? 'dark' : 'light';
+    const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+    const action = nextTheme === 'dark' ? 'night' : 'light';
+
+    root.setAttribute('data-theme', activeTheme);
+    toggle.setAttribute('aria-label', 'Switch to ' + action + ' mode');
+    toggle.title = 'Switch to ' + action + ' mode';
+    if (label) label.textContent = action === 'night' ? 'Night' : 'Light';
+  }
+
+  applyTheme(root.getAttribute('data-theme'));
+
+  toggle.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+
+    try {
+      localStorage.setItem('kb-theme', nextTheme);
+    } catch (error) {
+      // The toggle still works when browser storage is unavailable.
+    }
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'kb-theme' && (event.newValue === 'light' || event.newValue === 'dark')) {
+      applyTheme(event.newValue);
+    }
+  });
+})();
+
 const scrollTopButton = document.getElementById('btnScrollTop');
 
 function setScrollTopVisibility() {
