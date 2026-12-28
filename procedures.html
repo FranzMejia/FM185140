@@ -56,28 +56,40 @@
     </div>
   </header>
 
-  <section class="kb-hero kb-hero--compact">
-    <div class="kb-hero-inner">
-      <p class="kb-eyebrow">Knowledgebase L1</p>
-      <h1>Procedures</h1>
-      <h4 class="kb-hero-lead">Clear, repeatable steps for handling common support scenarios.</h4>
-    </div>
-  </section>
-
-  <main class="procedure-page">
-    <header class="procedure-page-head">
-      <div>
-        <nav class="kb-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Knowledge Base</a><span aria-hidden="true">/</span><span>Procedures</span>
-        </nav>
-        <h2>Step-by-step guides</h2>
-        <p class="procedure-page-description">Choose a procedure to see what to prepare, follow each step, and check your work.</p>
+  <main class="procedure-library">
+    <header class="procedure-library-head">
+      <div class="procedure-library-title">
+        <p class="procedure-library-eyebrow">Your library</p>
+        <h1><span id="procedure-filter-title">All procedures</span> <small id="procedure-count"></small></h1>
       </div>
-      <button type="button" class="procedure-print" id="procedure-print">Print</button>
+      <div class="procedure-library-tools">
+        <label for="procedure-sort">Sort by</label>
+        <select id="procedure-sort">
+          <option value="updated">Recently updated</option>
+          <option value="title">Title A–Z</option>
+          <option value="category">Category</option>
+        </select>
+        <div class="procedure-view-switch" role="group" aria-label="Procedure layout">
+          <button type="button" class="is-selected" data-view="grid" aria-label="Grid view" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-label="List view" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
-    <div id="procedures-list" class="procedure-list" aria-live="polite">
+
+    <nav id="procedure-filters" class="procedure-filters" aria-label="Filter procedures" role="tablist"></nav>
+
+    <section id="procedures-list" class="procedure-grid" aria-live="polite" aria-label="Procedures">
       <p class="procedure-loading">Loading procedures…</p>
-    </div>
+    </section>
+
+    <dialog id="procedure-dialog" class="procedure-dialog" aria-labelledby="procedure-dialog-title">
+      <button type="button" class="procedure-dialog-close" aria-label="Close procedure">×</button>
+      <div id="procedure-dialog-content"></div>
+    </dialog>
   </main>
 
   <a href="#top-anchor" id="btnScrollTop" class="back-to-top-fixed" title="Scroll to Top">Top ▲</a>
