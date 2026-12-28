@@ -56,16 +56,16 @@
     "title": "Verify an onsite Customer Engineer",
     "category": "Verification",
     "summary": "Check the CE authorization code and related ServiceNow and Oracle ES records before confirming an onsite NCR representative.",
-    "audience": "Level 1 support",
+    "audience": "L1 support",
     "estimatedTime": "Varies by case",
-    "lastReviewed": "December 2026",
+    "lastReviewed": "--",
     "beforeYouStart": [
       "Have the store ID ready",
       "Ask for the CE Code or US Code from the onsite engineer",
       "Identify the register or equipment and service visit",
       "Have access to ServiceNow and Oracle ES"
     ],
-    "tip": "Do not confirm authorization if the code or service records are missing or inconsistent. Follow the appropriate validation or escalation process.",
+    "tip": "Do not confirm authorization if the code or service records are missing or inconsistent.\n Follow the appropriate validation or escalation process.",
     "steps": [
       {
         "title": "Request the CE authorization code",
@@ -75,7 +75,7 @@
       },
       {
         "title": "Check ServiceNow tickets and service requests",
-        "description": "Confirm the store ID and check for an incident or priority ticket related to the visit. In ServiceNow (SNOW), open Site Search, find the store's ticket records, and filter Assignment Group by NCR. Review relevant records for an SR that matches the register or equipment. If no SR is found, decide whether one is appropriate under the applicable support process; do not create one solely for identity verification.",
+        "description": "Confirm the store ID and check for an incident or priority ticket related to the visit.\n In **ServiceNow (SNOW)**, open Site Search, find the store's ticket records, and filter **Assignment Group by NCR**. Review relevant records for an SR that matches the register or equipment.\n If no SR is found, decide whether one is appropriate under the applicable support process; do not create one solely for identity verification.",
         "images": [
           {
             "src": "./img/ce-verification/site-search.png",
@@ -91,7 +91,7 @@
       },
       {
         "title": "Find the SR in Oracle ES and compare assignee details",
-        "description": "Open Oracle ES and select Find Service Request. Search by entering the SR reference in Request > Number, then select Search. Open the matching SR, locate Assignee Type and the related assignee information, and review the CE details where available. Compare them with the CE code and visit details supplied by the store. Communicate a verification result only when the records support it; escalate missing or inconsistent information instead of confirming authorization.",
+        "description": "Open **Oracle ES** and select Find **Service Request**.\n Search by entering the SR reference in **Request > Number**, then select **Search**.\n Open the matching SR, locate **Assignee Type** and the related assignee information, and review the CE details where available.\n Compare them with the CE code and visit details supplied by the store.\n Communicate a verification result only when the records support it; escalate missing or inconsistent information instead of confirming authorization.",
         "images": [
           {
             "src": "./img/ce-verification/oracle-find-service-request.png",
@@ -105,8 +105,8 @@
           },
           {
             "src": "./img/ce-verification/oracle-assignee-details.png",
-            "alt": "Close-up of the Oracle ES Assignee Type and Assignee fields; example values are obscured.",
-            "caption": "Review assignee details in the service request; sample information is obscured."
+            "alt": "Close-up of the Oracle ES Assignee Type and Assignee fields.",
+            "caption": "Review assignee details in the service request."
           }
         ]
       }
