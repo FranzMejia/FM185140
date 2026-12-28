@@ -1827,6 +1827,28 @@ button.rg-legend-item:hover {
   color: var(--ink-2);
 }
 
+.procedure-step-figure {
+  margin: 12px 0 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  break-inside: avoid;
+}
+
+.procedure-step-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.procedure-step-figure figcaption {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
 .step-example {
   margin-top: 10px;
   padding: 10px 12px;

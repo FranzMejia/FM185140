@@ -160,6 +160,24 @@ function createProcedureDetails(procedure) {
     const stepBody = document.createElement('div');
     stepBody.className = 'step-body';
     stepBody.append(textElement('h3', '', step.title), textElement('p', '', step.description));
+    if (Array.isArray(step.images)) {
+      step.images.forEach((imageData) => {
+        const figure = document.createElement('figure');
+        figure.className = 'procedure-step-figure';
+
+        const image = document.createElement('img');
+        image.src = imageData.src;
+        image.alt = imageData.alt;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        figure.appendChild(image);
+
+        if (imageData.caption) {
+          figure.appendChild(textElement('figcaption', '', imageData.caption));
+        }
+        stepBody.appendChild(figure);
+      });
+    }
     if (step.example) {
       const example = document.createElement('div');
       example.className = 'step-example';

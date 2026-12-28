@@ -51,5 +51,73 @@
       "Approved troubleshooting completed",
       "Ticket category and next step confirmed"
     ]
+  },
+  {
+    "title": "Verify an onsite Customer Engineer",
+    "category": "Verification",
+    "summary": "Check the CE authorization code and related ServiceNow and Oracle ES records before confirming an onsite NCR representative.",
+    "audience": "Level 1 support",
+    "estimatedTime": "Varies by case",
+    "lastReviewed": "December 2026",
+    "beforeYouStart": [
+      "Have the store ID ready",
+      "Ask for the CE Code or US Code from the onsite engineer",
+      "Identify the register or equipment and service visit",
+      "Have access to ServiceNow and Oracle ES"
+    ],
+    "tip": "Do not confirm authorization if the code or service records are missing or inconsistent. Follow the appropriate validation or escalation process.",
+    "steps": [
+      {
+        "title": "Request the CE authorization code",
+        "description": "Ask whether the store has requested the onsite CE's CE Code or US Code. If not, advise the store to request the code directly from the CE before proceeding.",
+        "exampleLabel": "Purpose",
+        "example": "Obtain the identifying information needed to support the validation."
+      },
+      {
+        "title": "Check ServiceNow tickets and service requests",
+        "description": "Confirm the store ID and check for an incident or priority ticket related to the visit. In ServiceNow (SNOW), open Site Search, find the store's ticket records, and filter Assignment Group by NCR. Review relevant records for an SR that matches the register or equipment. If no SR is found, decide whether one is appropriate under the applicable support process; do not create one solely for identity verification.",
+        "images": [
+          {
+            "src": "./img/ce-verification/site-search.png",
+            "alt": "ServiceNow screen showing where to open Site Search.",
+            "caption": "Locate Site Search in ServiceNow."
+          },
+          {
+            "src": "./img/ce-verification/assignment-group-filter.png",
+            "alt": "ServiceNow Assignment Group filter set to NCR, with ticket details obscured.",
+            "caption": "Set Assignment Group to NCR; ticket details are obscured."
+          }
+        ]
+      },
+      {
+        "title": "Find the SR in Oracle ES and compare assignee details",
+        "description": "Open Oracle ES and select Find Service Request. Search by entering the SR reference in Request > Number, then select Search. Open the matching SR, locate Assignee Type and the related assignee information, and review the CE details where available. Compare them with the CE code and visit details supplied by the store. Communicate a verification result only when the records support it; escalate missing or inconsistent information instead of confirming authorization.",
+        "images": [
+          {
+            "src": "./img/ce-verification/oracle-find-service-request.png",
+            "alt": "Oracle ES menu with Find Service Request selected.",
+            "caption": "Open Find Service Request in Oracle ES."
+          },
+          {
+            "src": "./img/ce-verification/oracle-search-by-number.png",
+            "alt": "Oracle ES service request search form with the Request Number field.",
+            "caption": "Enter the SR number in Request > Number and select Search."
+          },
+          {
+            "src": "./img/ce-verification/oracle-assignee-details.png",
+            "alt": "Close-up of the Oracle ES Assignee Type and Assignee fields; example values are obscured.",
+            "caption": "Review assignee details in the service request; sample information is obscured."
+          }
+        ]
+      }
+    ],
+    "checklistTitle": "Before confirming verification",
+    "checklist": [
+      "CE Code or US Code obtained",
+      "SR confirmed for the correct store, register or equipment, and visit",
+      "ServiceNow and Oracle ES records reviewed",
+      "Assignee details match the information provided",
+      "Missing or inconsistent information escalated instead of confirmed"
+    ]
   }
 ]
