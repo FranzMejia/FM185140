@@ -133,6 +133,7 @@ a {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
@@ -204,10 +205,11 @@ code {
 .kb-theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
+  justify-content: center;
+  width: 38px;
   height: 38px;
-  padding: 0 14px 0 12px;
+  padding: 0;
+  margin-left: 0;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 600;
@@ -1009,10 +1011,6 @@ font-weight: bold;
     display: none;
   }
 
-  .kb-theme-label {
-    display: none;
-  }
-
   .kb-theme-toggle {
     width: 38px;
     padding: 0;
@@ -1096,38 +1094,89 @@ font-weight: bold;
 }
 
 /* =========================================================
-   Top bar link (Incident Logs <-> Register Heatmap)
+   Top bar page menu
    ========================================================= */
-.kb-navlink {
+.kb-nav-dropdown {
+  position: relative;
+  margin-left: auto;
+}
+
+.kb-nav-trigger {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-left: auto;
   height: 38px;
-  padding: 0 14px 0 12px;
+  padding: 0 12px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-2);
-  text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 999px;
+  cursor: pointer;
+  list-style: none;
   transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
 }
 
-.kb-navlink:hover {
+.kb-nav-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.kb-nav-trigger:hover,
+.kb-nav-dropdown[open] .kb-nav-trigger {
   color: var(--blue);
   border-color: var(--blue-100);
   background: var(--blue-50);
 }
 
-.kb-navlink .icon {
+.kb-nav-trigger .icon,
+.kb-nav-menu .icon {
   width: 18px;
   height: 18px;
 }
 
-.kb-navlink + .kb-theme-toggle {
-  margin-left: 0;
+.kb-nav-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s var(--ease);
+}
+
+.kb-nav-dropdown[open] .kb-nav-chevron {
+  transform: rotate(180deg);
+}
+
+.kb-nav-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.kb-nav-dropdown:not([open]) .kb-nav-menu {
+  display: none;
+}
+
+.kb-nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  color: var(--ink-2);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.kb-nav-menu a:hover,
+.kb-nav-menu a[aria-current="page"] {
+  color: var(--blue);
+  background: var(--blue-50);
 }
 
 /* =========================================================
@@ -1482,16 +1531,6 @@ button.rg-legend-item:hover {
 }
 
 @media (max-width: 640px) {
-  .kb-navlink {
-    width: 38px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .kb-navlink-label {
-    display: none;
-  }
-
   .rg-head,
   .rg-toolbar,
   .rg-legend,

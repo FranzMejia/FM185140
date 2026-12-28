@@ -4,7 +4,6 @@
   if (!toggle) return;
 
   const root = document.documentElement;
-  const label = toggle.querySelector('.kb-theme-label');
 
   function applyTheme(theme) {
     const activeTheme = theme === 'dark' ? 'dark' : 'light';
@@ -14,7 +13,6 @@
     root.setAttribute('data-theme', activeTheme);
     toggle.setAttribute('aria-label', 'Switch to ' + action + ' mode');
     toggle.title = 'Switch to ' + action + ' mode';
-    if (label) label.textContent = action === 'night' ? 'Night' : 'Light';
   }
 
   applyTheme(root.getAttribute('data-theme'));
@@ -36,6 +34,20 @@
     }
   });
 })();
+
+const pageMenu = document.querySelector('.kb-nav-dropdown');
+if (pageMenu) {
+  document.addEventListener('click', (event) => {
+    if (!pageMenu.contains(event.target)) pageMenu.open = false;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && pageMenu.open) {
+      pageMenu.open = false;
+      pageMenu.querySelector('summary').focus();
+    }
+  });
+}
 
 const scrollTopButton = document.getElementById('btnScrollTop');
 
