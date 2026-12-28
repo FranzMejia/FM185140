@@ -1,0 +1,206 @@
+[
+  {
+    "categoryId": "pos",
+    "text": "POS - Disregard Previous Log"
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Adjusting Priority per SLA"
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, no answer."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store to verify the issue, no answer."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the site for the second time, but still no answer."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the site for the third time, but still no answer."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, seems like phone is disconnected."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, phone is not in service."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store 2nd time, phone is not in service."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, was put on long hold."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, Store is closed ATM."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, they requested a callback."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, will provide them with a callback later so they can test it."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Called the store, Spoke to [Caller Name] will provide them with a callback later as store was advised to do a reboot to test and get update afterwards."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Hello [Caller Name] could you please provide us with the register number so we can provide further assistance. Thank you."
+  },
+  {
+    "categoryId": "posdu",
+    "text": "POSDU - Dispatching CE per SLA."
+  },
+  {
+    "categoryId": "posdu",
+    "text": "POSDU - Dispatching CE per Service."
+  },
+  {
+    "categoryId": "posdu",
+    "text": "POSDU - Dispatching CE per store unavailability."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POSTS - Dispatching CE per Service."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Called the store spoke to [Caller Name] confirmed the issue. Cleaned HHS and base charging contacts, performed a 45+ second charge test, and cross-swapped scanner hardware across registers. Completed a full register power cycle. Issue unresolved; lane slowness remains."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Called the store. Spoke to [Caller Name] confirmed the issue that HHS is not charging and no beam. Instructed the store to clean the brass contacts on the heel of the gun and in the contacts found in the base/cradle, check for any damage on the prongs. Place the gun properly into the base, it will take approx. two full minutes before you see any indication that the gun is charging. It will take approx. 3.5 minutes before a test scan can be accomplished. TS no progress, advised store to power down but issue still persists."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Called the store spoke to [Caller Name] confirmed the issue. Instructed site to power the register down, unplug debit reader cable from back of the Logic for at least 10 seconds, plug cable back in, & power up the Logic. Once Logic is fully booted, have store associate test the buttons by performing a reset on the debit reader by hitting the minus [-] & yellow-colored/”Clear” keys at the same time. However, the issue persists to resolve the issue."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Called the store spoke to [Caller Name] confirmed the issue. Instructed the store to Power off the register, reseat interface cable on back of Logic, lift off the SS top plate and clean the glass on both sides. Also, clean the area underneath the SS plate; insure nothing is touching the plate or preventing the load cell from moving freely. Power register up. However, the issue persists to resolve the issue."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Spoke with [Caller Name]. Store rebooted the register, reseated cables, and completed on-screen troubleshooting. The issue remains unresolved. Dispatching a CE for service."
+  },
+  {
+    "categoryId": "posts",
+    "text": "POS - Called the store spoke to [Caller Name] confirmed the issue. Instructed site to power the register off, unplug the printer cable, replace paper roll, clean the thermal head, make sure nothing is jamming the receipt path, check for damage, plug the cable back in, power the register on and Printer is not available after powercycle."
+  },
+  {
+    "categoryId": "posrd",
+    "text": "POSRD - Reassigning ticket to CCC - Legacy POS for further assistance"
+  },
+  {
+    "categoryId": "posrd",
+    "text": "POSRD - Reassigning ticket to SD -FS - POS for further assistance"
+  },
+  {
+    "categoryId": "posrd",
+    "text": "POSRD - Reassigning ticket to NCR - Non - POS L1 for further assistance"
+  },
+  {
+    "categoryId": "posrd",
+    "text": "POSRD - Reassigning ticket to NCR - Proof of Delivery for further assistance"
+  },
+  {
+    "categoryId": "posrd",
+    "text": "POSRD - Reassigning ticket to NCR - Rollout Projects for further assistance"
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - New keylock is ordered under REQXXXXXXX. Once item arrives on site if you need assistance installing it, please contact us again."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - This issue is out of NCR scope of work. Please contact Sensormatic for further assistance, (800-488-7602), Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - Please contact Solve One (Gas station support) 800-378-9652 in order to get assistance on Gas Pump Issues. Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - Please contact MyGNFR (312-300-0355) in order to get assistance regarding issues with Missing Handheld Gun (HHS). Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - From what we can see, the debit reader on this register is L7000 for which NCR nor Walmart have replacement styluses. This debit reader can also be used via touch. This ticket will be closed. Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - Please contact PAN-OSTON at (800-472-6678) in order to get assistance regarding issues with Conveyor Belts. Closing as info only. Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - This issue involves bracket, cabinetry and fixtures, which falls under Facilities rather than POS support. Please contact Facilities Maintenance at 888-658-7522 for assistance with this issue. Closing this ticket as \"Information Only.\" Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - For all issues regarding the cabinetry and mounts that are causing register hardware instability, please contact Walmart Facilities maintenance 479-204-0272. Closing as info only. Thank you! NCR - Point of Sale L1."
+  },
+  {
+    "categoryId": "poscn",
+    "text": "POSCN - We apologize for the delay in resolution of your ticket. Upon review of this incident, we see that we have reached out on multiple occasions and have been unable to successfully connect for some required information in order to proceed with your ticket. We called the store at: 1. 9:44 PM CST 2. 10 15 PM CST 3. 10 32 PM CST Since we are unable to reach the store, we advise you to create another ticket and make sure to specify what register number is having this issue. We will be canceling this incident at this time. If you have any further issues, please contact us. Closing as info only."
+  },
+  {
+    "categoryId": "posfsd",
+    "text": "POS - NCR Tech [CE CODE] stated that [Caller Name] reported [ISSUE]"
+  },
+  {
+    "categoryId": "posfsd",
+    "text": "POSFSD - Dispatching per CE US***** request."
+  },
+  {
+    "categoryId": "posdp",
+    "text": "POSDP - We apologize for the delay in resolution of your ticket. Upon reviewing your incident, we see that a similar issue was logged in this ticket - [INC]. If the issue is ongoing, please do log another ticket with new examples and symptoms as applicable."
+  },
+  {
+    "categoryId": "posrr",
+    "text": "POSRR - Called the store spoke to [Caller Name] confirmed the issue. Instructed the store to clean the brass contacts on the underside of the gun where it meets the base to charge, as well as the contacts on the base itself. The register has been rebooted; they have placed the gun on the base to charge for more than 45 seconds and tested it. Site also tried to swapped devices from other registers. Issue Resolved"
+  },
+  {
+    "categoryId": "posrr",
+    "text": "POSRR - Called the store, Spoke to [Caller Name] stated that the DR is now working. Issue resolved"
+  },
+  {
+    "categoryId": "posrr",
+    "text": "POSRR - Issue resolved, screenshot provided in the attachments"
+  },
+  {
+    "categoryId": "posrr",
+    "text": "POSRR - Issue resolved, Requestor Updated Below"
+  },
+  {
+    "categoryId": "posrw",
+    "text": "POSRW – [Caller Name] stated that the issue persists. Dispatching CE for service"
+  },
+  {
+    "categoryId": "posrt",
+    "text": "POSRT - Dispatching CE for Service"
+  },
+  {
+    "categoryId": "posrt",
+    "text": "POS – [Caller Name] stated that they refuses to do troubleshooting since they are busy at the moment."
+  },
+  {
+    "categoryId": "posrt",
+    "text": "POSRT – [Caller Name] // Female or Male Associate stated that they do not troubleshoot over the phone/they requested a technician/stating that you’re a scammer."
+  },
+  {
+    "categoryId": "pos",
+    "text": "POS - Engaged with L2 for issue confirmation."
+  }
+]

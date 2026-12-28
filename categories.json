@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "id": "pos",
+    "name": "Call Attempts",
+    "code": "POS",
+    "cardDescription": "Call attempts, no-answer follow-ups and requests for store information.",
+    "description": "Call attempts, no-answer follow-ups and requests for store information."
+  },
+  {
+    "id": "posdu",
+    "name": "Dispatch Unavailability",
+    "code": "POSDU",
+    "cardDescription": "Quick logs for dispatching a CE per SLA, service or store unavailability.",
+    "description": "Quick logs for dispatching a CE per SLA, service or store unavailability."
+  },
+  {
+    "id": "posts",
+    "name": "Dispatch with Troubleshooting",
+    "code": "POSTS",
+    "cardDescription": "Troubleshooting steps performed with the store before dispatching, by device.",
+    "description": "Troubleshooting steps performed with the store before dispatching, by device."
+  },
+  {
+    "id": "posrd",
+    "name": "Redirects",
+    "code": "POSRD",
+    "cardDescription": "Reassignment logs for routing tickets to the correct support group.",
+    "description": "Reassignment logs for routing tickets to the correct support group."
+  },
+  {
+    "id": "poscn",
+    "name": "Cancellations",
+    "code": "POSCN",
+    "cardDescription": "Closing notes for out-of-scope issues, info-only tickets and the three strike rule.",
+    "description": "Closing notes for out-of-scope issues, info-only tickets and the three strike rule."
+  },
+  {
+    "id": "posfsd",
+    "name": "Field Support Dispatch",
+    "code": "POSFSD",
+    "cardDescription": "Ticket creation and dispatch logs requested by field engineers.",
+    "description": "Ticket creation and dispatch logs requested by field engineers."
+  },
+  {
+    "id": "posdp",
+    "name": "Duplicate",
+    "code": "POSDP",
+    "cardDescription": "Response for tickets already logged under another incident.",
+    "description": "Response for tickets already logged under another incident."
+  },
+  {
+    "id": "posrr",
+    "name": "Remote Resolution",
+    "code": "POSRR",
+    "cardDescription": "Logs for issues resolved remotely with the store.",
+    "description": "Logs for issues resolved remotely with the store."
+  },
+  {
+    "id": "posrw",
+    "name": "Rework",
+    "code": "POSRW",
+    "cardDescription": "Logs for reopened tickets where the issue persists.",
+    "description": "Logs for reopened tickets where the issue persists."
+  },
+  {
+    "id": "posrt",
+    "name": "Refused Troubleshooting",
+    "code": "POSRT",
+    "cardDescription": "Logs for tickets where the caller declined troubleshooting.",
+    "description": "Customer declined recommended troubleshooting actions."
+  }
+]

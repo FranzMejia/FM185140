@@ -120,92 +120,299 @@ function showSuccess(element) {
   successTimers.set(element, timer);
 }
 
-// Add the L2 issue-confirmation template to the Call Attempts section.
-(function addL2LogTemplate() {
-  const panel = document.getElementById('pos');
-  if (!panel) return;
+function textElement(tagName, className, text) {
+  const element = document.createElement(tagName);
+  if (className) element.className = className;
+  element.textContent = text || '';
+  return element;
+}
 
-  const text = 'POS - Engaged with L2 for issue confirmation.';
-  const existingRows = Array.from(panel.querySelectorAll('.log-text'));
-  if (existingRows.some((element) => element.textContent.trim() === text)) return;
+function createCategoryMark(category) {
+  const mark = textElement('span', 'card-icon', '');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.appendChild(textElement('span', 'category-icon-code', category.code));
+  return mark;
+}
 
-  const tableBody = panel.querySelector('tbody');
-  if (!tableBody) return;
+function createNavigationIcon() {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(namespace, 'svg');
+  icon.setAttribute('class', 'icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '2');
+  icon.setAttribute('stroke-linecap', 'round');
+  icon.setAttribute('stroke-linejoin', 'round');
+  icon.setAttribute('aria-hidden', 'true');
 
+  const path = document.createElementNS(namespace, 'path');
+  path.setAttribute('d', 'M4 5h6l2 2h8v12H4z');
+  icon.appendChild(path);
+  return icon;
+}
+
+function createCategoryCard(category, count) {
+  const card = document.createElement('a');
+  card.href = '#' + category.id;
+  card.className = 'card';
+  card.dataset.target = category.id;
+  card.appendChild(createCategoryMark(category));
+
+  const body = document.createElement('div');
+  body.className = 'card-body';
+  body.append(
+    textElement('div', 'card-title', category.name),
+    textElement('p', 'card-desc', category.cardDescription)
+  );
+
+  const tags = document.createElement('div');
+  tags.className = 'card-tags';
+  tags.append(
+    textElement('span', 'tag', category.code),
+    textElement('span', 'card-count', count + (count === 1 ? ' log' : ' logs'))
+  );
+  body.appendChild(tags);
+  card.appendChild(body);
+  return card;
+}
+
+function createCategoryLink(category, count) {
+  const item = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = '#' + category.id;
+  link.dataset.target = category.id;
+  link.append(
+    createNavigationIcon(),
+    textElement('span', '', category.name),
+    textElement('span', 'kb-sidenav-count', String(count))
+  );
+  item.appendChild(link);
+  return item;
+}
+
+function createLogRow(log) {
   const row = document.createElement('tr');
+  row.dataset.searchText = log.text.toLowerCase();
 
   const textCell = document.createElement('td');
-  const logText = document.createElement('p');
-  logText.className = 'log-text';
-  logText.textContent = text;
-  textCell.appendChild(logText);
+  textCell.appendChild(textElement('p', 'log-text', log.text));
 
   const actionCell = document.createElement('td');
   actionCell.className = 'action-cell';
-
-  const status = document.createElement('span');
-  status.className = 'status-msg';
-  status.textContent = 'Copied!';
-
-  const button = document.createElement('button');
+  const status = textElement('span', 'status-msg', 'Copied!');
+  const button = textElement('button', 'btn', 'Copy');
   button.type = 'button';
-  button.className = 'btn';
-  button.textContent = 'Copy';
   button.addEventListener('click', () => copyLog(button));
-
   actionCell.append(status, button);
   row.append(textCell, actionCell);
-  tableBody.appendChild(row);
+  return row;
+}
 
-  const count = tableBody.querySelectorAll('tr').length;
-  const metaCount = panel.querySelector('.kb-article-count');
-  if (metaCount) metaCount.textContent = count + ' templates';
+function createCategoryPanel(category, logs, count) {
+  const panel = document.createElement('article');
+  panel.id = category.id;
+  panel.className = 'dashboard-panel';
+  panel.dataset.searchText = [
+    category.name,
+    category.code,
+    category.description,
+    category.cardDescription
+  ].join(' ').toLowerCase();
 
-  const posCard = document.querySelector('a[href="#pos"]');
-  const cardCount = posCard?.querySelector('.card-count');
-  if (cardCount) cardCount.textContent = count + ' logs';
+  const header = document.createElement('header');
+  header.className = 'kb-article-head';
 
-  const categorySummary = document.querySelector('#categories .kb-section-head p');
-  if (categorySummary) {
-    const match = categorySummary.textContent.match(/(\d+)\s+categories\s*·\s*(\d+)\s+log templates/i);
-    if (match) {
-      categorySummary.textContent = match[1] + ' categories · ' + (Number(match[2]) + 1) + ' log templates';
-    }
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'kb-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  breadcrumb.append(
+    textElement('a', '', 'Knowledge Base'),
+    textElement('span', '', '/'),
+    textElement('span', '', category.name)
+  );
+  breadcrumb.firstElementChild.href = '#categories';
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'kb-article-title';
+  titleRow.appendChild(createCategoryMark(category));
+  const titleBody = document.createElement('div');
+  const title = textElement('h2', '', category.name);
+  title.appendChild(textElement('span', 'tag', category.code));
+  titleBody.append(title, textElement('p', 'kb-article-desc', category.description));
+  titleRow.appendChild(titleBody);
+
+  const meta = document.createElement('p');
+  meta.className = 'kb-article-meta';
+  meta.appendChild(textElement('span', 'kb-article-count', count + (count === 1 ? ' template' : ' templates')));
+  header.append(breadcrumb, titleRow, meta);
+  panel.appendChild(header);
+
+  if (!logs.length) {
+    panel.appendChild(textElement('p', 'kb-empty-category', 'No templates have been added to this category yet.'));
+    return panel;
   }
-})();
 
-/* Knowledge base: search and active sidebar link */
-(function () {
-  const input = document.getElementById('kb-search-input');
-  const status = document.getElementById('kb-search-status');
-  const noResults = document.getElementById('kb-no-results');
-  const panels = Array.from(document.querySelectorAll('.dashboard-panel'));
-  const links = Array.from(document.querySelectorAll('.kb-sidenav a'));
-  const sidenav = document.querySelector('.kb-sidenav');
-  if (!input) return;
+  const table = document.createElement('table');
+  const head = document.createElement('thead');
+  const headRow = document.createElement('tr');
+  headRow.append(textElement('th', '', category.name), textElement('th', '', ''));
+  head.appendChild(headRow);
+  const body = document.createElement('tbody');
+  logs.forEach((log) => body.appendChild(createLogRow(log)));
+  table.append(head, body);
+  panel.appendChild(table);
+  return panel;
+}
 
-  const searchablePanels = panels.map((panel) => {
-    const rows = Array.from(panel.querySelectorAll('tbody tr'));
-    const heading = panel.querySelector('.kb-article-head');
+function validateIncidentData(categories, logs) {
+  if (!Array.isArray(categories) || !Array.isArray(logs)) {
+    throw new Error('categories.json and logs.json must each contain a JSON array.');
+  }
 
-    return {
-      panel,
-      rows: rows.map((row) => ({ row, text: (row.textContent || '').toLowerCase() })),
-      headingText: heading ? (heading.textContent || '').toLowerCase() : ''
-    };
+  const categoryIds = new Set();
+  categories.forEach((category) => {
+    if (!category || typeof category !== 'object'
+      || typeof category.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(category.id)
+      || typeof category.name !== 'string' || !category.name.trim()
+      || typeof category.code !== 'string' || !category.code.trim()
+      || typeof category.cardDescription !== 'string' || !category.cardDescription.trim()
+      || typeof category.description !== 'string' || !category.description.trim()) {
+      throw new Error('Each category needs a valid id, name, code, cardDescription, and description.');
+    }
+    if (categoryIds.has(category.id)) throw new Error('Duplicate category id: ' + category.id);
+    categoryIds.add(category.id);
   });
 
-  let searchTimer = 0;
+  logs.forEach((log, index) => {
+    if (!log || typeof log !== 'object'
+      || typeof log.categoryId !== 'string' || !categoryIds.has(log.categoryId)
+      || typeof log.text !== 'string' || !log.text.trim()) {
+      throw new Error('Log entry ' + (index + 1) + ' needs a known categoryId and non-empty text.');
+    }
+  });
+}
+
+function highlightText(element, text, query) {
+  if (!query) {
+    element.textContent = text;
+    return;
+  }
+
+  const lowerText = text.toLowerCase();
+  const fragment = document.createDocumentFragment();
+  let position = 0;
+  let match = lowerText.indexOf(query, position);
+  while (match !== -1) {
+    fragment.appendChild(document.createTextNode(text.slice(position, match)));
+    const mark = textElement('mark', '', text.slice(match, match + query.length));
+    fragment.appendChild(mark);
+    position = match + query.length;
+    match = lowerText.indexOf(query, position);
+  }
+  fragment.appendChild(document.createTextNode(text.slice(position)));
+  element.replaceChildren(fragment);
+}
+
+function setupLogSearch(panels) {
+  const input = document.getElementById('kb-search-input');
+  const noResults = document.getElementById('kb-no-results');
+  const clearButton = document.getElementById('kb-clear-search');
+  if (!input || !noResults) return;
 
   function runSearch() {
     const query = input.value.trim().toLowerCase();
-    let total = 0;
+    let visibleLogs = 0;
 
-    searchablePanels.forEach(({ panel, rows, headingText }) => {
-      let shown = 0;
+    panels.forEach((panel) => {
+      const categoryMatches = query && panel.dataset.searchText.includes(query);
+      let panelLogs = 0;
+      panel.querySelectorAll('tbody tr').forEach((row) => {
+        const textElement = row.querySelector('.log-text');
+        const text = row.dataset.searchText || '';
+        const matches = !query || categoryMatches || text.includes(query);
+        row.classList.toggle('is-hidden', !matches);
+        if (matches) {
+          panelLogs += 1;
+          highlightText(textElement, textElement.dataset.originalText || textElement.textContent, query && text.includes(query) ? query : '');
+        }
+      });
 
-      rows.forSource;
+      const emptyPanel = panel.querySelector('.kb-empty-category');
+      if (emptyPanel) emptyPanel.classList.toggle('is-hidden', Boolean(query) && !categoryMatches);
+      panel.classList.toggle('is-hidden', Boolean(query) && !categoryMatches && panelLogs === 0);
+      visibleLogs += panelLogs;
     });
+
+    noResults.hidden = !query || visibleLogs > 0;
   }
 
-})();
+  panels.forEach((panel) => {
+    panel.querySelectorAll('.log-text').forEach((element) => {
+      element.dataset.originalText = element.textContent;
+    });
+  });
+  input.addEventListener('input', runSearch);
+  if (clearButton) {
+    clearButton.addEventListener('click', () => {
+      input.value = '';
+      runSearch();
+      input.focus();
+    });
+  }
+  runSearch();
+}
+
+function setActiveCategory(categoryId) {
+  document.querySelectorAll('.kb-sidenav a').forEach((link) => {
+    link.classList.toggle('is-active', link.dataset.target === categoryId);
+  });
+}
+
+async function loadIncidentData() {
+  const cards = document.getElementById('category-cards');
+  const sideNav = document.getElementById('kb-sidenav');
+  const panelsContainer = document.getElementById('log-panels');
+  const summary = document.getElementById('category-summary');
+  if (!cards || !sideNav || !panelsContainer || !summary) return;
+
+  try {
+    const [categoriesResponse, logsResponse] = await Promise.all([
+      fetch('./categories.json'),
+      fetch('./logs.json')
+    ]);
+    if (!categoriesResponse.ok) throw new Error('Category data request failed: ' + categoriesResponse.status);
+    if (!logsResponse.ok) throw new Error('Log data request failed: ' + logsResponse.status);
+
+    const [categories, logs] = await Promise.all([
+      categoriesResponse.json(),
+      logsResponse.json()
+    ]);
+    validateIncidentData(categories, logs);
+
+    const logsByCategory = new Map(categories.map((category) => [category.id, []]));
+    logs.forEach((log) => logsByCategory.get(log.categoryId).push(log));
+    const categoryCounts = new Map(categories.map((category) => [category.id, logsByCategory.get(category.id).length]));
+
+    cards.replaceChildren(...categories.map((category) => createCategoryCard(category, categoryCounts.get(category.id))));
+    sideNav.replaceChildren(...categories.map((category) => createCategoryLink(category, categoryCounts.get(category.id))));
+    const panels = categories.map((category) => createCategoryPanel(category, logsByCategory.get(category.id), categoryCounts.get(category.id)));
+    panelsContainer.replaceChildren(...panels);
+
+    const categoryWord = categories.length === 1 ? 'category' : 'categories';
+    const templateWord = logs.length === 1 ? 'log template' : 'log templates';
+    summary.textContent = categories.length + ' ' + categoryWord + ' · ' + logs.length + ' ' + templateWord;
+
+    setupLogSearch(panels);
+    const updateActiveCategory = () => setActiveCategory(window.location.hash.slice(1));
+    window.addEventListener('hashchange', updateActiveCategory);
+    updateActiveCategory();
+  } catch (error) {
+    console.error('Unable to load incident log data.', error);
+    summary.textContent = 'Incident log data could not be loaded.';
+    cards.replaceChildren(textElement('p', 'kb-content-error', 'Check categories.json and logs.json, then refresh the page.'));
+    panelsContainer.replaceChildren(textElement('p', 'kb-content-error', 'Incident logs could not be loaded.'));
+  }
+}
+
+loadIncidentData();
