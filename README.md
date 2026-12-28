@@ -26,11 +26,12 @@ Add an object to `categories.json`:
   "id": "new-category",
   "name": "New Category",
   "code": "POSNEW",
+  "icon": "phone",
   "cardDescription": "Short text for the category card.",
   "description": "Description displayed above the category's log templates."
 }
 ```
 
-Use a unique lowercase `id` containing letters, numbers, and hyphens. To add logs to the category, use its `id` as each log's `categoryId` in `logs.json`.
+Use a unique lowercase `id` containing letters, numbers, and hyphens. `icon` selects a built-in illustration: `phone`, `delivery`, `tools`, `redirect`, `cancel`, `people`, `duplicate`, `resolved`, `rework`, or `refused`. To add a new illustration, add its SVG shapes to `categoryIconShapes` in `script.js`. To add logs to the category, use its `id` as each log's `categoryId` in `logs.json`.
 
 These are static JSON files, not a secured admin form or database. Updates take effect when the changed JSON files are published with the site. Serve the site over HTTP(S) so the browser can fetch the JSON.

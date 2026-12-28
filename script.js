@@ -127,14 +127,61 @@ function textElement(tagName, className, text) {
   return element;
 }
 
-function createCategoryMark(category) {
-  const mark = textElement('span', 'card-icon', '');
-  mark.setAttribute('aria-hidden', 'true');
-  mark.appendChild(textElement('span', 'category-icon-code', category.code));
-  return mark;
-}
+const categoryIconShapes = {
+  phone: [
+    ['path', { d: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z' }]
+  ],
+  delivery: [
+    ['path', { d: 'M10 17h4V5H2v12h3' }],
+    ['path', { d: 'M14 9h4l4 4v4h-2' }],
+    ['circle', { cx: '7.5', cy: '17.5', r: '2.5' }],
+    ['circle', { cx: '17.5', cy: '17.5', r: '2.5' }]
+  ],
+  tools: [
+    ['path', { d: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z' }]
+  ],
+  redirect: [
+    ['path', { d: 'M16 3h5v5' }],
+    ['path', { d: 'M4 20 21 3' }],
+    ['path', { d: 'M21 16v5h-5' }],
+    ['path', { d: 'm15 15 6 6' }],
+    ['path', { d: 'M4 4l5 5' }]
+  ],
+  cancel: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['path', { d: 'm15 9-6 6' }],
+    ['path', { d: 'm9 9 6 6' }]
+  ],
+  people: [
+    ['path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }],
+    ['circle', { cx: '9', cy: '7', r: '4' }],
+    ['path', { d: 'M22 21v-2a4 4 0 0 0-3-3.9' }],
+    ['path', { d: 'M16 3.1a4 4 0 0 1 0 7.8' }]
+  ],
+  duplicate: [
+    ['rect', { x: '9', y: '9', width: '13', height: '13', rx: '2' }],
+    ['path', { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }]
+  ],
+  resolved: [
+    ['circle', { cx: '12', cy: '12', r: '10' }],
+    ['path', { d: 'm9 12 2 2 4-4' }]
+  ],
+  rework: [
+    ['path', { d: 'M3 12a9 9 0 0 1 15-6.7L21 8' }],
+    ['path', { d: 'M21 3v5h-5' }],
+    ['path', { d: 'M21 12a9 9 0 0 1-15 6.7L3 16' }],
+    ['path', { d: 'M8 16H3v5' }]
+  ],
+  refused: [
+    ['path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }],
+    ['circle', { cx: '9', cy: '7', r: '4' }],
+    ['path', { d: 'M22 21v-2a4 4 0 0 0-3-3.9' }],
+    ['path', { d: 'M16 3.1a4 4 0 0 1 0 7.8' }],
+    ['path', { d: 'M3 3l18 18' }]
+  ]
+};
 
-function createNavigationIcon() {
+function createCategoryIcon(category) {
   const namespace = 'http://www.w3.org/2000/svg';
   const icon = document.createElementNS(namespace, 'svg');
   icon.setAttribute('class', 'icon');
@@ -144,12 +191,26 @@ function createNavigationIcon() {
   icon.setAttribute('stroke-width', '2');
   icon.setAttribute('stroke-linecap', 'round');
   icon.setAttribute('stroke-linejoin', 'round');
-  icon.setAttribute('aria-hidden', 'true');
 
-  const path = document.createElementNS(namespace, 'path');
-  path.setAttribute('d', 'M4 5h6l2 2h8v12H4z');
-  icon.appendChild(path);
+  const shapes = categoryIconShapes[category.icon];
+  if (!shapes) throw new Error('Unknown category icon: ' + category.icon);
+  shapes.forEach(([tagName, attributes]) => {
+    const shape = document.createElementNS(namespace, tagName);
+    Object.entries(attributes).forEach(([name, value]) => shape.setAttribute(name, value));
+    icon.appendChild(shape);
+  });
+
   return icon;
+}
+
+function createCategoryMark(category) {
+  const mark = document.createElement('span');
+  mark.className = 'card-icon';
+  mark.setAttribute('aria-hidden', 'true');
+  const icon = createCategoryIcon(category);
+  icon.setAttribute('aria-hidden', 'true');
+  mark.appendChild(icon);
+  return mark;
 }
 
 function createCategoryCard(category, count) {
@@ -183,7 +244,7 @@ function createCategoryLink(category, count) {
   link.href = '#' + category.id;
   link.dataset.target = category.id;
   link.append(
-    createNavigationIcon(),
+    createCategoryIcon(category),
     textElement('span', '', category.name),
     textElement('span', 'kb-sidenav-count', String(count))
   );
@@ -276,6 +337,7 @@ function validateIncidentData(categories, logs) {
       || typeof category.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(category.id)
       || typeof category.name !== 'string' || !category.name.trim()
       || typeof category.code !== 'string' || !category.code.trim()
+      || typeof category.icon !== 'string' || !categoryIconShapes[category.icon]
       || typeof category.cardDescription !== 'string' || !category.cardDescription.trim()
       || typeof category.description !== 'string' || !category.description.trim()) {
       throw new Error('Each category needs a valid id, name, code, cardDescription, and description.');
