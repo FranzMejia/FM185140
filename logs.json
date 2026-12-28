@@ -224,7 +224,7 @@
   },
   {
     "categoryId": "posfsd",
-    "text": "POSFSD - Dispatching per CE US***** request."
+    "text": "POSFSD - Dispatching per CE [CE CODE or US CODE] request."
   },
   {
     "categoryId": "posdp",
