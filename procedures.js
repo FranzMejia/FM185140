@@ -101,10 +101,7 @@ function createProcedureCard(procedure) {
   openButton.type = 'button';
   openButton.addEventListener('click', () => openProcedure(procedure));
 
-  const copyButton = textElement('button', 'procedure-tile-action procedure-tile-action--secondary', 'Copy');
-  copyButton.type = 'button';
-  copyButton.addEventListener('click', () => copyProcedure(procedure, copyButton));
-  actions.append(openButton, copyButton);
+  actions.appendChild(openButton);
   card.appendChild(actions);
 
   return card;
@@ -222,28 +219,6 @@ function createProcedureDetails(procedure) {
 function openProcedure(procedure) {
   procedureDialogContent.replaceChildren(createProcedureDetails(procedure));
   procedureDialog.showModal();
-}
-
-async function copyProcedure(procedure, button) {
-  const lines = [
-    procedure.title,
-    procedure.summary,
-    '',
-    'Before you start:',
-    ...procedure.beforeYouStart.map((item) => '- ' + item),
-    '',
-    ...procedure.steps.map((step, index) => (index + 1) + '. ' + step.title + '\n' + step.description)
-  ];
-
-  try {
-    await navigator.clipboard.writeText(lines.join('\n'));
-    button.textContent = 'Copied!';
-    window.setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-  } catch (error) {
-    console.error('Unable to copy the procedure.', error);
-    button.textContent = 'Copy failed';
-    window.setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-  }
 }
 
 function renderFilters() {
