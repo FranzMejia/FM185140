@@ -1,0 +1,55 @@
+[
+  {
+    "title": "Create and submit a support ticket",
+    "category": "Ticketing",
+    "summary": "Use this procedure when a caller reports a store technology issue that requires escalation.",
+    "audience": "Level 1 support",
+    "estimatedTime": "10–15 minutes",
+    "lastReviewed": "December 2026",
+    "beforeYouStart": [
+      "Have the store number ready",
+      "Ask for the caller's name",
+      "Identify the affected device and register",
+      "Confirm the issue is reproducible"
+    ],
+    "tip": "Record facts exactly as the caller gives them. Do not assume which part is at fault.",
+    "steps": [
+      {
+        "title": "Verify the caller and store",
+        "description": "Ask for the caller's name, store number, and callback phone number. Confirm the store is open and the caller is authorized to report the issue.",
+        "exampleLabel": "Example",
+        "example": "\"May I have your name, store number, and a callback number in case we become disconnected?\""
+      },
+      {
+        "title": "Identify the affected equipment",
+        "description": "Determine the device type, register or lane number, and exact status displayed. Ask whether the issue affects one device or multiple devices."
+      },
+      {
+        "title": "Capture the symptoms and impact",
+        "description": "Document what happened before the issue began, what the caller is seeing, and how operations are affected. Keep the description brief and factual.",
+        "exampleLabel": "Record",
+        "example": "When the issue started · What was attempted · What error appeared · Number of devices affected"
+      },
+      {
+        "title": "Complete basic troubleshooting",
+        "description": "Follow the approved troubleshooting steps for the affected device. Stop immediately if the caller is unable or unwilling to proceed safely."
+      },
+      {
+        "title": "Create or update the ticket",
+        "description": "Select the correct category, enter the verified details, and paste an accurate incident log. Include all troubleshooting performed and the caller's response."
+      },
+      {
+        "title": "Close the call clearly",
+        "description": "Explain the next step, provide the ticket or incident number, and confirm the callback number. Tell the caller what to do if the issue returns before support arrives."
+      }
+    ],
+    "checklistTitle": "Before closing the ticket",
+    "checklist": [
+      "Caller and store information verified",
+      "Device and register identified",
+      "Issue and impact documented",
+      "Approved troubleshooting completed",
+      "Ticket category and next step confirmed"
+    ]
+  }
+]

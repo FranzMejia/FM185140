@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procedures — Incident Logs</title>
+  <link rel="icon" type="image/png" href="./img/blu.png">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('kb-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="top-anchor"></div>
+
+  <header class="kb-topbar">
+    <div class="kb-topbar-inner">
+      <a href="index.html" class="kb-brand">
+        <span class="kb-brand-mark" aria-hidden="true">
+          <img src="./img/logo2.png" alt="Walmart Logo" class="kb-logo">
+        </span>
+      </a>
+
+      <details class="kb-nav-dropdown">
+        <summary class="kb-nav-trigger">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span>Menu</span>
+          <svg class="kb-nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="kb-nav-menu" aria-label="Primary">
+          <a href="index.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+            <span>Incident Logs</span>
+          </a>
+          <a href="procedures.html" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Procedures</span>
+          </a>
+          <a href="registers.html">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+            <span>Register Directory</span>
+          </a>
+        </nav>
+      </details>
+
+      <button type="button" class="kb-theme-toggle" id="kb-theme-toggle" aria-label="Switch to night mode" title="Switch to night mode">
+        <svg class="icon kb-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon kb-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="kb-hero kb-hero--compact">
+    <div class="kb-hero-inner">
+      <p class="kb-eyebrow">Knowledgebase L1</p>
+      <h1>Procedures</h1>
+      <h4 class="kb-hero-lead">Clear, repeatable steps for handling common support scenarios.</h4>
+    </div>
+  </section>
+
+  <main class="procedure-page">
+    <header class="procedure-page-head">
+      <div>
+        <nav class="kb-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Knowledge Base</a><span aria-hidden="true">/</span><span>Procedures</span>
+        </nav>
+        <h2>Step-by-step guides</h2>
+        <p class="procedure-page-description">Choose a procedure to see what to prepare, follow each step, and check your work.</p>
+      </div>
+      <button type="button" class="procedure-print" id="procedure-print">Print</button>
+    </header>
+    <div id="procedures-list" class="procedure-list" aria-live="polite">
+      <p class="procedure-loading">Loading procedures…</p>
+    </div>
+  </main>
+
+  <a href="#top-anchor" id="btnScrollTop" class="back-to-top-fixed" title="Scroll to Top">Top ▲</a>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2026 Incident Logs. Developed with purpose by fm185140@ncr.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="procedures.js"></script>
+</body>
+</html>
