@@ -11,11 +11,12 @@ Add one object to `logs.json` with the category's existing `id` and the template
 ```json
 {
   "categoryId": "pos",
-  "text": "POS - Example incident update."
+  "text": "POS - Example incident update.",
+  "tags": ["GNFR Orders"]
 }
 ```
 
-The `categoryId` must match an `id` in `categories.json`. The total and category counts update automatically; no HTML count edits are needed.
+The `categoryId` must match an `id` in `categories.json`. `tags` is optional; use it for the original purpose/device labels shown above a template. Tags are searchable but are not included when copying the template. The total and category counts update automatically; no HTML count edits are needed.
 
 ### Add or update a category
 

@@ -254,9 +254,11 @@ function createCategoryLink(category, count) {
 
 function createLogRow(log) {
   const row = document.createElement('tr');
-  row.dataset.searchText = log.text.toLowerCase();
+  const tags = Array.isArray(log.tags) ? log.tags : [];
+  row.dataset.searchText = [log.text, ...tags].join(' ').toLowerCase();
 
   const textCell = document.createElement('td');
+  tags.forEach((tag) => textCell.appendChild(textElement('div', 'label-tag', tag)));
   textCell.appendChild(textElement('p', 'log-text', log.text));
 
   const actionCell = document.createElement('td');
@@ -349,7 +351,9 @@ function validateIncidentData(categories, logs) {
   logs.forEach((log, index) => {
     if (!log || typeof log !== 'object'
       || typeof log.categoryId !== 'string' || !categoryIds.has(log.categoryId)
-      || typeof log.text !== 'string' || !log.text.trim()) {
+      || typeof log.text !== 'string' || !log.text.trim()
+      || (log.tags !== undefined
+        && (!Array.isArray(log.tags) || log.tags.some((tag) => typeof tag !== 'string' || !tag.trim())))) {
       throw new Error('Log entry ' + (index + 1) + ' needs a known categoryId and non-empty text.');
     }
   });
@@ -391,12 +395,13 @@ function setupLogSearch(panels) {
       let panelLogs = 0;
       panel.querySelectorAll('tbody tr').forEach((row) => {
         const textElement = row.querySelector('.log-text');
-        const text = row.dataset.searchText || '';
-        const matches = !query || categoryMatches || text.includes(query);
+        const text = textElement.dataset.originalText || textElement.textContent;
+        const searchableText = row.dataset.searchText || text.toLowerCase();
+        const matches = !query || categoryMatches || searchableText.includes(query);
         row.classList.toggle('is-hidden', !matches);
         if (matches) {
           panelLogs += 1;
-          highlightText(textElement, textElement.dataset.originalText || textElement.textContent, query && text.includes(query) ? query : '');
+          highlightText(textElement, text, query && text.toLowerCase().includes(query) ? query : '');
         }
       });
 
