@@ -229,51 +229,37 @@
   {
     "categoryId": "posdp",
     "text": "POSDP - We apologize for the delay in resolution of your ticket. Upon reviewing your incident, we see that a similar issue was logged in this ticket - [INC]. If the issue is ongoing, please do log another ticket with new examples and symptoms as applicable.",
-    "tags": [
-      "Handheld Gun Scanner"
-    ]
+    
   },
   {
     "categoryId": "posrr",
     "text": "POSRR - Called the store spoke to [Caller Name] confirmed the issue. Instructed the store to clean the brass contacts on the underside of the gun where it meets the base to charge, as well as the contacts on the base itself. The register has been rebooted; they have placed the gun on the base to charge for more than 45 seconds and tested it. Site also tried to swapped devices from other registers. Issue Resolved",
-    "tags": [
-      "Handheld Gun Scanner"
     ]
   },
   {
     "categoryId": "posrr",
     "text": "POSRR - Called the store, Spoke to [Caller Name] stated that the DR is now working. Issue resolved",
-    "tags": [
-      "Debit Reader"
-    ]
+    
   },
   {
     "categoryId": "posrr",
     "text": "POSRR - Issue resolved, screenshot provided in the attachments",
-    "tags": [
-      "For HIPAA Debit Readers"
-    ]
+    
   },
   {
     "categoryId": "posrr",
     "text": "POSRR - Issue resolved, Requestor Updated Below",
-    "tags": [
-      "For HIPAA Debit Readers"
-    ]
+  
   },
   {
     "categoryId": "posrw",
     "text": "POSRW – [Caller Name] stated that the issue persists. Dispatching CE for service",
-    "tags": [
-      "Handheld Gun Scanner"
-    ]
+   
   },
   {
     "categoryId": "posrt",
     "text": "POSRT - Dispatching CE for Service",
-    "tags": [
-      "Handheld Gun Scanner"
-    ]
+   
   },
   {
     "categoryId": "posrt",
