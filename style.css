@@ -1620,22 +1620,6 @@ button.rg-legend-item:hover {
   gap: 14px;
 }
 
-.procedure-print {
-  flex: none;
-  padding: 8px 14px;
-  color: var(--blue);
-  background: var(--surface);
-  border: 1px solid var(--blue-100);
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.procedure-print:hover {
-  background: var(--blue-50);
-}
-
 .procedure-card {
   overflow: hidden;
   background: var(--surface);
@@ -1966,10 +1950,6 @@ button.rg-legend-item:hover {
     gap: 12px;
   }
 
-  .procedure-page-head .procedure-print {
-    width: 100%;
-  }
-
   .procedure-entry-summary {
     align-items: flex-start;
     flex-direction: column;
@@ -1998,7 +1978,6 @@ button.rg-legend-item:hover {
 @media print {
   .kb-topbar,
   .kb-hero,
-  .procedure-print,
   .back-to-top-fixed,
   .site-footer {
     display: none !important;
@@ -2384,11 +2363,6 @@ button.rg-legend-item:hover {
   gap: 20px;
 }
 
-.procedure-dialog .procedure-print {
-  display: block;
-  margin: 18px 0 0 auto;
-}
-
 @media (max-width: 900px) {
   .procedure-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2448,38 +2422,5 @@ button.rg-legend-item:hover {
 
   .procedure-dialog .procedure-meta div:last-child {
     border-bottom: 0;
-  }
-}
-
-@media print {
-  body.printing-procedure > .kb-topbar,
-  body.printing-procedure > .site-footer,
-  body.printing-procedure > .back-to-top-fixed,
-  body.printing-procedure .procedure-library > :not(.procedure-dialog),
-  body.printing-procedure .procedure-dialog-close,
-  body.printing-procedure .procedure-dialog .procedure-print {
-    display: none !important;
-  }
-
-  body.printing-procedure .procedure-library {
-    max-width: none;
-    padding: 0;
-  }
-
-  body.printing-procedure .procedure-dialog,
-  body.printing-procedure .procedure-dialog:not([open]) {
-    position: static;
-    display: block;
-    width: 100%;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-    overflow: visible;
-  }
-
-  body.printing-procedure .procedure-dialog .procedure-layout {
-    grid-template-columns: 190px minmax(0, 1fr);
   }
 }

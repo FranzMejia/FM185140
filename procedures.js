@@ -204,15 +204,6 @@ function createProcedureDetails(procedure) {
   }
   layout.appendChild(content);
   fragment.appendChild(layout);
-
-  const printButton = textElement('button', 'procedure-print', 'Print procedure');
-  printButton.type = 'button';
-  printButton.addEventListener('click', () => {
-    document.body.classList.add('printing-procedure');
-    window.print();
-    document.body.classList.remove('printing-procedure');
-  });
-  fragment.appendChild(printButton);
   return fragment;
 }
 
