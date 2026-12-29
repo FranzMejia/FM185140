@@ -141,16 +141,10 @@
   {
     "categoryId": "posrd",
     "text": "POSRD - Reassigning ticket to NCR - Proof of Delivery for further assistance",
-    "tags": [
-      "For HIPAA Debit Readers"
-    ]
   },
   {
     "categoryId": "posrd",
     "text": "POSRD - Reassigning ticket to NCR - Rollout Projects for further assistance",
-    "tags": [
-      "For HIPAA Debit Readers"
-    ]
   },
   {
     "categoryId": "poscn",
@@ -260,7 +254,7 @@
   },
   {
     "categoryId": "posrt",
-    "text": "POSRT – [Caller Name] // Female or Male Associate stated that they do not troubleshoot over the phone/they requested a technician/stating that you’re a scammer."
+    "text": "POS – [Caller Name] // Female or Male Associate stated that they do not troubleshoot over the phone/they requested a technician/stating that you’re a scammer."
   },
   {
     "categoryId": "pos",
