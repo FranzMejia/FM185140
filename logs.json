@@ -259,5 +259,12 @@
   {
     "categoryId": "pos",
     "text": "POS - Engaged with L2 for issue confirmation."
+  },
+  {
+  "categoryId": "poscn",
+  "text": "POSCN - This request is outside of NCR scope of work. Please order a new till through 99 Supplies: 479-273-4227. Closing as info only.",
+  "tags": [
+    "For Cash Drawer Money Clip Issue / Damaged / Missing"
+  ]
   }
 ]
